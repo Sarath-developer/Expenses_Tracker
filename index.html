@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .totals {
+            width: 90%;
+            margin: 20px auto;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+        }
+
+        .chart {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .add-button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .add-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Expense Tracker Dashboard</h1>
+
+    <a href="/add" class="add-button">+ Add New Expense</a>
+
+    {% if expenses %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount ($)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.category }}</td>
+                <td>{{ expense.amount }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="center">No expenses recorded yet.</p>
+    {% endif %}
+
+    {% if totals %}
+    <div class="totals">
+        <h2>Total by Category</h2>
+        <ul>
+            {% for category, total in totals.items() %}
+            <li><strong>{{ category }}:</strong> ${{ "%.2f"|format(total) }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if chart_path %}
+    <div class="chart">
+        <h2>Expenses Chart</h2>
+        <img src="{{ url_for('static', filename='chart.png') }}" alt="Expense Chart" width="600">
+    </div>
+    {% endif %}
+
+</body>
+</html>
